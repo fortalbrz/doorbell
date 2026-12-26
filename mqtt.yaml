@@ -1,8 +1,16 @@
+#
+# Home Assistant entities for the doorbell: add "mqtt: !include mqtt.yaml" to configuration.yaml
+#
+# Every command shares the topic "doorbell/cmd", and the broker keeps a single retained message per topic: only the
+# light switch is retained, so that the broker restores the light when the doorbell restarts.
+# Never retain "open door": the door would open every time the doorbell reconnects.
+#
 - binary_sensor:
     #
     # Doorbell state: on/off
     #
     name: "Doorbell Ringing"
+    unique_id: front_door_doorbell_ringing
     state_topic: "doorbell/ring"
     payload_on: "on"
     payload_off: "off"
@@ -12,8 +20,7 @@
         payload_not_available: "offline"
     qos: 0
     device_class: "motion"
-    icon: mdi:doorbell_video
-
+    icon: mdi:doorbell-video
 
 - switch:
     #
@@ -43,6 +50,7 @@
 - switch:
     #
     # Enables opening the front door on physical button: on/off
+    # (not retained: the doorbell itself keeps this state after a power failure)
     #
     name: "Enables Opening Front Door"
     unique_id: front_door_can_open
@@ -61,7 +69,7 @@
     enabled_by_default: true
     optimistic: false
     qos: 0
-    retain: true
+    retain: false
     icon: mdi:door-closed-lock
     device_class: "switch"
 
@@ -79,5 +87,72 @@
         payload_not_available: "offline"
     qos: 0
     retain: false
-    entity_category: "config"
-    device_class: restart
+    icon: mdi:door-open
+
+#
+# optional: general purpose relays (remove these if not used)
+#
+- switch:
+    #
+    # Relay #03: on/off
+    #
+    name: "Doorbell Relay 3"
+    unique_id: front_door_relay_3
+    state_topic: "doorbell/status"
+    value_template: "{{ value_json.relay3 }}"
+    state_on: "on"
+    state_off: "off"
+    command_topic: "doorbell/cmd"
+    payload_on: "relay3 on"
+    payload_off: "relay3 off"
+    availability:
+      - topic: "doorbell/available"
+        payload_available: "online"
+        payload_not_available: "offline"
+    availability_mode: latest
+    enabled_by_default: true
+    optimistic: false
+    qos: 0
+    retain: false
+    icon: mdi:electric-switch
+    device_class: "switch"
+
+- switch:
+    #
+    # Relay #04: on/off
+    #
+    name: "Doorbell Relay 4"
+    unique_id: front_door_relay_4
+    state_topic: "doorbell/status"
+    value_template: "{{ value_json.relay4 }}"
+    state_on: "on"
+    state_off: "off"
+    command_topic: "doorbell/cmd"
+    payload_on: "relay4 on"
+    payload_off: "relay4 off"
+    availability:
+      - topic: "doorbell/available"
+        payload_available: "online"
+        payload_not_available: "offline"
+    availability_mode: latest
+    enabled_by_default: true
+    optimistic: false
+    qos: 0
+    retain: false
+    icon: mdi:electric-switch
+    device_class: "switch"
+
+#
+# optional: requires USE_ALARM_TOPIC as true on doorbell/config.h
+#
+# - binary_sensor:
+#     name: "Front Door Button Alarm"
+#     unique_id: front_door_button_alarm
+#     state_topic: "doorbell/alarm"
+#     payload_on: "on"
+#     payload_off: "off"
+#     availability:
+#       - topic: "doorbell/available"
+#         payload_available: "online"
+#         payload_not_available: "offline"
+#     device_class: "tamper"
