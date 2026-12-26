@@ -498,7 +498,6 @@ They check the logic and the timing, but do not replace a test on the real hardw
 ## Credits
 
  - tunes: [arduino-songs](https://github.com/robsoncouto/arduino-songs), by Robson Couto
- - license: [MIT](LICENSE)
 
 <hr>
 
