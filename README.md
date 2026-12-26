@@ -23,8 +23,8 @@ flowchart LR
     B([doorbell button]) --> N[NodeMCU]
     P([open door button]) --> N
     N --> Z([buzzer])
-    N --> R[4 relays:<br>door lock, light, 2 spare]
-    N <-- MQTT --> M[MQTT broker]
+    N --> R["4 relays: door lock, light, 2 spare"]
+    N <-->|MQTT| M[MQTT broker]
     M <--> H[Home Assistant]
 ```
 
