@@ -30,3 +30,9 @@
 *.exe
 *.out
 *.app
+
+# Local credentials (see doorbell/secrets.example.h)
+/doorbell/secrets.h
+
+# Python
+__pycache__/
