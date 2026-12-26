@@ -1,4 +1,8 @@
 # DOORBELL - Doorbell with Home Assistant
+
+![logo](img/logo_animated.gif)
+
+
 ## :house_with_garden: Doorbell Automation with Home Assistant and NodeMCU
 
 **Optimized for NodeMCU 1.0 (ESP-12E Module)**
@@ -494,8 +498,18 @@ They check the logic and the timing, but do not replace a test on the real hardw
 ## Credits
 
  - tunes: [arduino-songs](https://github.com/robsoncouto/arduino-songs), by Robson Couto
- - license: [MIT](LICENSE)
 
 <hr>
+
+
+## Author
+
+- **[Jorge Albuquerque](mailto:quantamentalguy@gmail.com)**, Ph.D. [[LinkedIn](https://www.linkedin.com/in/jorgealbuquerque)] [[X](https://x.com/quantamentalguy)]
+- GitHub: [fortalbrz/doorbell](https://github.com/fortalbrz/doorbell)
+
+
+## License
+
+ [`MIT`](LICENSE) 
 
 *[Jorge Albuquerque](https://linkedin.com/in/jorgealbuquerque) (2024)*
